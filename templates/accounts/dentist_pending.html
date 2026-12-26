@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block site_header %}{% endblock %}
+{% block site_footer %}{% endblock %}
+
+{% block title %}Verification Pending | BCPerioConnect{% endblock %}
+
+{% block content %}
+
+<section style="
+    min-height:100vh;
+    background:#07111f;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+    color:white;
+">
+
+    <div style="
+        max-width:550px;
+        width:100%;
+        text-align:center;
+        padding:55px 35px;
+        background:#0d1b2a;
+        border:1px solid rgba(36,214,197,.2);
+        border-radius:20px;
+    ">
+
+        <div style="
+            font-size:55px;
+            color:#24d6c5;
+            margin-bottom:25px;
+        ">◷</div>
+
+        <span style="
+            color:#24d6c5;
+            font-size:11px;
+            letter-spacing:3px;
+        ">
+            ACCOUNT VERIFICATION
+        </span>
+
+        <h1 style="font-size:32px;margin:20px 0;">
+            Application Under Review.
+        </h1>
+
+        <p style="
+            color:#a6b4c5;
+            line-height:1.8;
+            font-size:14px;
+        ">
+            Thank you for registering with BCPerioConnect.
+            Your dentist account is currently awaiting
+            administrator verification.
+        </p>
+
+        <div style="
+            margin:30px 0;
+            padding:16px;
+            background:rgba(255,190,70,.08);
+            border-radius:8px;
+            color:#ffc76b;
+            font-size:13px;
+        ">
+            ● Verification Pending
+        </div>
+
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+
+            <button style="
+                background:#24d6c5;
+                border:none;
+                padding:15px 30px;
+                border-radius:6px;
+                font-weight:700;
+                cursor:pointer;
+            ">
+                Logout
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,124 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}BCPerioConnect | Advanced Periodontal Care{% endblock %}</title>
+
+    <meta name="description" content="BCPerioConnect - Connecting patients, dentists and advanced periodontal healthcare.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <div class="page-loader">
+        <div class="loader-content">
+            <div class="loader-logo">BC<span>.</span></div>
+            <div class="loader-line"></div>
+            <p>ADVANCING PERIODONTAL CARE</p>
+        </div>
+    </div>
+    {% block site_header %}
+
+    <header class="navbar" id="navbar">
+
+        <a href="{% url 'home' %}" class="brand">
+            <div class="brand-icon">BC</div>
+            <div class="brand-text">
+                <strong>BCPerioConnect</strong>
+                <span>ADVANCED DENTAL CARE</span>
+            </div>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="{% url 'home' %}" class="nav-link">Home</a>
+            <a href="#about" class="nav-link">About</a>
+            <a href="#treatments" class="nav-link">Treatments</a>
+            <a href="#specialists" class="nav-link">Specialists</a>
+
+            <div class="nav-actions">
+                <a href="#contact" class="nav-contact">Contact Us</a>
+                <a href="#appointment" class="nav-cta">
+                    Book Appointment <span>↗</span>
+                </a>
+            </div>
+        </nav>
+
+    </header>
+    {% endblock %}
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+    {% block site_footer %}
+
+    <footer class="footer" id="contact">
+
+        <div class="footer-main">
+
+            <div class="footer-brand">
+                <a href="{% url 'home' %}" class="brand">
+                    <div class="brand-icon">BC</div>
+                    <div class="brand-text">
+                        <strong>BCPerioConnect</strong>
+                        <span>ADVANCED DENTAL CARE</span>
+                    </div>
+                </a>
+
+                <p>
+                    Connecting patients and dental professionals
+                    through smarter periodontal healthcare.
+                </p>
+            </div>
+
+            <div class="footer-column">
+                <h4>Explore</h4>
+                <a href="#about">About Us</a>
+                <a href="#treatments">Treatments</a>
+                <a href="#specialists">Specialists</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>Services</h4>
+                <a href="#treatments">Periodontal Care</a>
+                <a href="#treatments">Dental Implants</a>
+                <a href="#appointment">Appointments</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>Connect</h4>
+                <a href="#contact">Contact Us</a>
+                <a href="#appointment">Book a Visit</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© {% now "Y" %} BCPerioConnect. All rights reserved.</p>
+            <p>Designed for Better Dental Healthcare.</p>
+        </div>
+
+    </footer>
+    {% endblock %}
+    <script src="{% static 'js/main.js' %}"></script>
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+</html>

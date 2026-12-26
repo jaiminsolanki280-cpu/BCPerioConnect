@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Patient Dashboard | BCPerioConnect{% endblock %}
+
+{% block content %}
+
+<section style="min-height:75vh;padding:150px 8% 80px;background:#07111f;">
+
+    <span style="color:#24d6c5;letter-spacing:3px;font-size:11px;">
+        PATIENT PORTAL
+    </span>
+
+    <h1 style="font-size:42px;margin:20px 0;">
+        Welcome, {{ request.user.first_name|default:request.user.username }}.
+    </h1>
+
+    <p style="color:#a6b4c5;">
+        Your connected healthcare journey starts here.
+    </p>
+
+    <div style="margin-top:40px;padding:30px;background:#0d1b2a;border-radius:12px;">
+        <h3>Patient Overview</h3>
+
+        <p style="color:#a6b4c5;margin-top:15px;">
+            Your patient dashboard is ready.
+            Appointment and patient record features will be added in upcoming modules.
+        </p>
+
+        <p style="margin-top:20px;">
+            Account Type: <strong style="color:#24d6c5;">Patient</strong>
+        </p>
+    </div>
+
+    <form method="POST" action="{% url 'logout' %}" style="margin-top:30px;">
+        {% csrf_token %}
+        <button type="submit" class="primary-button">Logout</button>
+    </form>
+
+</section>
+
+{% endblock %}

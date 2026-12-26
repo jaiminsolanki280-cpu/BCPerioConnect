@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+
+{% load static %}
+{% block site_header %}{% endblock %}
+{% block site_footer %}{% endblock %}
+{% block title %}Sign In | BCPerioConnect{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/auth.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="auth-section">
+
+    <div class="auth-visual">
+
+        <div class="auth-glow"></div>
+
+        <a href="{% url 'home' %}" class="auth-brand">
+            <div class="brand-icon">BC</div>
+            <strong>BCPerioConnect</strong>
+        </a>
+
+        <div class="auth-visual-content">
+            <span class="auth-tag">CONNECTED HEALTHCARE</span>
+
+            <h1>
+                Your smile.<br>
+                Your health.<br>
+                <span>Your journey.</span>
+            </h1>
+
+            <p>
+                A smarter way to connect with dental
+                professionals and manage your periodontal care.
+            </p>
+
+            <div class="auth-decoration">
+                <div class="decoration-circle"></div>
+                <div class="decoration-circle second"></div>
+                <span>BC.</span>
+            </div>
+        </div>
+
+        <div class="auth-visual-footer">
+            ADVANCING PERIODONTAL CARE
+        </div>
+
+    </div>
+
+    <div class="auth-form-side">
+
+        <div class="auth-form-container">
+
+            <div class="auth-mobile-logo">
+                <div class="brand-icon">BC</div>
+                <strong>BCPerioConnect</strong>
+            </div>
+
+            <div class="form-heading">
+                <span>WELCOME BACK</span>
+                <h2>Sign in to your account.</h2>
+                <p>Enter your credentials to continue.</p>
+            </div>
+
+            {% for message in messages %}
+                <div class="auth-message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+
+            <form method="POST" class="auth-form">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label>Username</label>
+                    <div class="input-wrapper">
+                        <span>◎</span>
+                        {{ form.username }}
+                    </div>
+                    {% for error in form.username.errors %}
+                        <small class="form-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <div class="input-wrapper">
+                        <span>◇</span>
+                        {{ form.password }}
+                        <button type="button" class="password-toggle">Show</button>
+                    </div>
+                    {% for error in form.password.errors %}
+                        <small class="form-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                {% if form.non_field_errors %}
+                    <div class="auth-message error-message">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <button type="submit" class="auth-submit">
+                    Sign In <span>↗</span>
+                </button>
+
+            </form>
+
+            <div class="auth-divider">
+                <span>NEW TO BCPERIOCONNECT?</span>
+            </div>
+
+            <div class="register-options">
+                <a href="{% url 'register' 'patient' %}">
+                    Create Patient Account
+                </a>
+
+                <a href="{% url 'register' 'dentist' %}">
+                    Dentist Registration
+                </a>
+            </div>
+
+            <a href="{% url 'home' %}" class="back-home">
+                ← Back to Homepage
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
